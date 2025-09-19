@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Створення нового проєкта</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <h1 style="padding-top: 75px; color: Azure;" align="center">Створення нового завдання</h1>
+    <form align="center" method="post" action="{{ url_for('createprojects') }}">
+        <p style="color: Azure;">Назва:</p><p align="center"><input type="text" name="input_title_project" placeholder="Назва вашого проєкту" required></p>
+        <p style="color: Azure;">Оплата:</p><p align="center"><input type="text" name="input_budget_project" placeholder="Оплата виконавцю" required></p>
+        <p style="color: Azure;">Опис проєкта:</p><p align="center"><textarea name="input_description_project" placeholder="Опис вашого проєкту" required></textarea></p>
+        <button type="submit">Опублікувати</button>
+    </form>
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>

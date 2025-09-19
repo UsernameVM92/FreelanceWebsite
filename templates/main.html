@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Головна</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <link rel="img" href="{{ url_for('static', filename='images/it-freelancing.jpeg') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: Azure;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <p style="padding-top: 200px;">
+        <img src="static/images/it-freelancing1.jpeg" alt="Freelancing Image">
+    </p>
+    <h1 style="padding-top: 40px;">FreelanceWork</h1>
+    <h3 style="padding-top: 20px;">FreelanceWork - це платформа для фрілансу</h3>
+    <h3 style="padding-top: 10px;">на якій кожен роботодавець знайде свого фрілансера</h3>
+    <p style="padding-top: 20px;">
+        <a href="{{ url_for('projects') }}"><button class="mein_button">Фрілансерам</button></a>
+        <a href="{{ url_for('freelancers') }}"><button class="mein_button">Роботодавцям</button></a>
+    </p>
+
+    <footer style="padding-top: 100px;">
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+
+</body>
+</html>

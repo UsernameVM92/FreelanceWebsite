@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Реєстрація</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <h1 align="center" style="color: Azure;">Реєстрація на FreelanceWork</h1>
+    <h2 align="center" style="color: Azure;">Створення нового облікового запису</h2>
+    <h3 align="center" style="color: Azure;">Вже є обліковий запис?<a href="{{ url_for('entrance') }}" target="MainFrame"  style="color: #007bff;">Увійти</a></h3>
+    <form align="center" method="post" action="{{ url_for('registration') }}" style="color: Azure;">
+        Ім'я:<p align="center"><input type="text" name="input_name" placeholder="Ім'я" required></p>
+        Логін:<p align="center"><input type="text" name="input_login" placeholder="Логін" required></p>
+        Пароль:<p align="center"><input type="password" name="input_password" placeholder="Пароль" required></p>
+        Опис аккаунта:<p align="center"><textarea name="input_description" placeholder="Опис" required></textarea></p>
+        Тип аккаунта:<p align="center"><input type="radio" name="input_type" value="Фрілансер" required>Фрілансер<br>
+            <input type="radio" name="input_type" value="Роботодавець" required>Роботодавець</p>
+        <button type="submit">Зареєструватися</button>
+    </form>
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>

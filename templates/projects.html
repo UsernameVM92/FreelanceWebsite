@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Проєкти</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+
+    <h1 style="padding-top: 75px; color: Azure;" align="center">Проєкти та завдання для фрілансерів</h1>
+    <h3 style="color: Azure;" align="center">Публікуйте завдання для фрілансерів або подавайте заявки на вже існуючі проекти</h3>
+
+    <div class="create-project">
+        {% if is_authorized %}
+            <a href="{{ url_for('createprojects') }}" target="MainFrame">
+                <button type="submit" class="btn-primary">+ Створити проєкт</button>
+            </a>
+        {% else %}
+            <h4>Щоб опублікувати завдання для фрілансерів потрібно авторизуватися</h4>
+        {% endif %}
+    </div>
+
+
+    <div class="projects-list">
+        {% for project in projects %}
+        <div class="project">
+            <h2>{{ project[2] }} <span class="budget">({{ project[4] }} грн)</span></h2>
+            <h4>{{ project[3] }}</h4>
+            <p>{{ project[5] }}</p>
+            <div class="project-footer">
+                <span class="author">Автор: {{ project[1] }}</span>
+                <form action="{{ url_for('applications', project_id=project[0]) }}" method="POST">
+                    <button type="submit" class="btn-secondary">Подати заявку</button>
+                </form>
+            </div>
+            <a href="{{ url_for('project_applications', project_id=project[0]) }}">
+                <button type="button" class="btn-primary">Переглянути заявки</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <div class="top_frame">
+        <a href="{{ url_for('main') }}" target="MainFrame" class="logo">FreelanseWork</a>
+        <a href="{{ url_for('projects')}}" target="MainFrame" class="a_top">Проєкти</a>
+        <a href="{{ url_for('freelancers')}}" target="MainFrame" class="a_top">Фрілансери</a>
+        {% if is_authorized %}
+            <a style="margin-left: auto;" href="{{ url_for('logout') }}" class="a_top">Вийти</a>
+        {% else %}
+            <p style="margin-left: auto;"><a href="{{ url_for('entrance') }}" class="a_top">Вхід</a>|<a href="{{ url_for('registration') }}"  class="a_top">Реєстрація</a></p>
+        {% endif %}
+    </div>
+    <iframe name="MainFrame" class="main_frame" src="{{ url_for('main') }}"></iframe>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Фрілансери</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <style>
+        h2 {
+            color: #1e90ff;
+            margin-bottom: 10px;
+            font-size: 34px;
+        }
+
+        h4 {
+            color: #d3d3d3;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: Azure; padding-top: 75px;" align="center">Найкращі фрілансери тільки на FreelanceWork!</h1>
+    <h3 style="color: Azure;" align="center">На цій сторінці відображаються виконавці({{ count }})</h3>
+
+    <div class="freelancers-list">
+        {% for freelancer in freelancers %}
+            <div class="questionnaire">
+                <h2>{{ freelancer[3] }}</h2>
+                <h4>{{ freelancer[4] }}</h4>
+                <p class="created-date">Анкета створена: {{ freelancer[6] }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>

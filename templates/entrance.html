@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FreelanceWork - Вхід</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <h1 align="center" style="color: Azure;">Вхід до облікового запису</h1>
+    <h3 align="center" style="color: Azure;">Немає облікового запису?<a href="{{ url_for('registration') }}" target="MainFrame" style="color: #007bff;">Зареєструватися</a></h3>
+    <form align="center" method="post" action="{{ url_for('entrance') }}" style="color: Azure;">
+        Логін:<p align="center"><input type="text" name="input_login_entrance" placeholder="Логін" required></p>
+        Пароль:<p align="center"><input type="password" name="input_password_entrance" placeholder="Пароль" required></p>
+        <button type="submit">Увійти</button>
+    </form>
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com" style="color: #007bff;">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки на проєкт: {{ project[2] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <div class="container" style="padding-top: 75px;">
+        <h1 style="text-align: center; color: #4a90e2;">Заявки на проєкт: {{ project[2] }}</h1>
+        <h3 style="text-align: center; color: #666;">Опис проєкту: {{ project[3] }}</h3>
+        <h3 style="text-align: center; color: #666;">Бюджет: {{ project[4] }} грн</h3>
+
+        {% if applications %}
+            <div class="applications">
+                {% for application in applications %}
+                <div class="application">
+                    <h4>Від: {{ application[1] }}</h4>
+                    <p>{{ application[2] }}</p>
+                    <time>Подано: {{ application[3] }}</time>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align: center; font-size: 1.2em; color: #666;">Немає заявок для цього проєкту.</p>
+        {% endif %}
+
+        <a href="{{ url_for('projects') }}" class="btn-back">← Назад до всіх проєктів</a>
+    </div>
+
+    <footer>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com">vovamazur766@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; FREELANCEWORK 2024
+    </footer>
+</body>
+</html>
